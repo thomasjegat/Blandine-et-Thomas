@@ -336,6 +336,28 @@
             margin: 0 0 4px 0;
             line-height: 1.2;
         }
+        .registry-link {
+            margin-top: auto;
+            padding-top: 10px;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            font-size: 12.5px;
+            color: #3a7aa3;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            letter-spacing: 0.2px;
+            position: relative;
+            z-index: 2;
+            transition: color 0.2s ease;
+        }
+        .registry-link:hover,
+        .registry-link:focus {
+            color: #1f5478;
+        }
+        .panel .registry-link {
+            font-size: calc(var(--k) * 12.5px);
+            margin-top: calc(var(--k) * 14px);
+            display: inline-block;
+        }
 
         /* Panneaux empilés sur mobile (proportionnels au facteur --k) */
         .panel {
@@ -436,6 +458,7 @@
                 <p class="event">Messe</p>
                 <p class="time">À partir de 12h00</p>
                 <p class="event">Brunch</p>
+                <a class="registry-link" href="https://www.millemercismariage.com/blandetjeg/liste.html" target="_blank" rel="noopener noreferrer">Notre liste de mariage</a>
             </div>
         </div>
 
