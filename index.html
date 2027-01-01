@@ -336,15 +336,16 @@
             margin: 0 0 4px 0;
             line-height: 1.2;
         }
+
+        /* Lien liste de mariage en bas du volet droit */
         .registry-link {
             margin-top: auto;
-            padding-top: 10px;
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-            font-size: 12.5px;
+            padding-top: 8px;
+            font-size: 14px;
             color: #3a7aa3;
             text-decoration: underline;
             text-underline-offset: 3px;
-            letter-spacing: 0.2px;
+            letter-spacing: 0.3px;
             position: relative;
             z-index: 2;
             transition: color 0.2s ease;
@@ -354,8 +355,8 @@
             color: #1f5478;
         }
         .panel .registry-link {
-            font-size: calc(var(--k) * 12.5px);
-            margin-top: calc(var(--k) * 14px);
+            font-size: calc(var(--k) * 14px);
+            margin-top: calc(var(--k) * 12px);
             display: inline-block;
         }
 
@@ -458,7 +459,7 @@
                 <p class="event">Messe</p>
                 <p class="time">À partir de 12h00</p>
                 <p class="event">Brunch</p>
-                <a class="registry-link" href="https://www.millemercismariage.com/blandetjeg/liste.html" target="_blank" rel="noopener noreferrer">Notre liste de mariage</a>
+                <a class="registry-link" href="https://www.millemercismariage.com/blandetjeg/liste.html" target="_blank" rel="noopener noreferrer">Notre liste de mariage ↗</a>
             </div>
         </div>
 
@@ -499,6 +500,10 @@
         }
         addPanel('panelsTop', '.left-flap .flap-back', 'parents-text');
         addPanel('panelsBottom', '.right-flap .flap-back', 'reception-text');
+
+        document.querySelectorAll('.registry-link').forEach((link) => {
+            link.addEventListener('click', (e) => e.stopPropagation());
+        });
 
         function cardScrollTarget() {
             const box = document.querySelector('.scaler-box');
